@@ -20,3 +20,27 @@ class Rewrite(unittest.TestCase):
         for source in ("x add", "x x", "exec", "9223372036854775808"):
             with self.assertRaises(ValueError):
                 parse(source)
+
+    def test_non_equivalent_cli_fails_before_compilation(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        import subprocess
+        import sys
+        with TemporaryDirectory() as folder:
+            out = Path(folder) / "candidate"
+            result = subprocess.run(
+                [sys.executable, str(Path(__file__).with_name("axiom.py")),
+                 "x", "x 1 add", "--exprc", "missing", "--out", str(out)],
+                capture_output=True, text=True, timeout=15)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("counterexample", result.stdout)
+            self.assertFalse(out.exists())
+
+    def test_concrete_bounds(self):
+        for n in (2**63, -2**63 - 1):
+            with self.assertRaises(ValueError):
+                concrete("x", n)
+
+    def test_token_budget(self):
+        with self.assertRaises(ValueError):
+            parse("x " + "neg " * 128)
