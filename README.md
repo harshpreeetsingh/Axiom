@@ -22,3 +22,7 @@ Build [Anthropic's exprc](https://github.com/anthropics/rattle/tree/3237c1496bb7
     python axiom.py "x x add" "x 2 mul" --x 7 --exprc "$EXPRC" --out twice.elf
 
 The Python front end substitutes one concrete input after checking the rewrite for every input. It never executes the output. The external Rattle compiler, Python translation and parser are outside the Z3 equivalence check. Local tests cover the front end only. No claim of end-to-end verified compilation.
+
+## Community
+
+[Join the Discord](https://discord.gg/yzRuSd8bgT) for setup help, troubleshooting and ideas. Mention **Axiom** in **#app-support**. Use GitHub Issues for reproducible bugs and report security concerns privately.
